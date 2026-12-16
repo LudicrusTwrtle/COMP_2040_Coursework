@@ -1,4 +1,4 @@
-## Assignemnt 3
+## Assignment 3
 
 ### Story:
 
@@ -6,8 +6,8 @@ The universe is vast and expansive. In our search for extraterrestrial life, we 
 
 ### Chapter Breakdown:
 1. Planetary Systems Analysis: How does the distribution of Earth Similarity Index scores vary among exoplanets belonging to planetary systems of different sizes? 
-2. Planetary environments: How do orbital distance and host-star characteristics relate to the equilibrium temperatures and habitable-zone classifications of exoplanets? to be adjusted???
-3. Host stars: How does host-star mass vary between planetary systems containing exoplanets with different levels of Earth similarity and habitability classifications?
+2. Planetary Environments: How do orbital distance and host-star characteristics relate to the equilibrium temperatures and habitable-zone classifications of exoplanets? to be adjusted???
+3. Host Stars: How does host-star mass vary between planetary systems containing exoplanets with different levels of Earth similarity and habitability classifications?
 
 ### Sources:
 
@@ -20,8 +20,11 @@ HWC Dataset: PHL @ UPR Arecibo (2026, December 08). The Habitable Worlds Catalog
 
 ### Instructions:
 
-To run this project, you first need to open the file `planetary_systems_revised.ipynb`. This file loads the dataset that is stored in an open repository on github and saves a copy of the raw data. After running this file, the data will be cleaned and prepared then saved in the Data folder for merging in the final notebook.
-Next, you would need too open the file `02-clean.ipynb`. This notebook loads the most recent version of the HWC from the internet. It saves a copy of the raw data and proceeds to clean the data for merging. It then saves this cleaned dataset in the Data folder.
-The final step is to open and run the file `03-story.ipynb`. This file loads both of the clean versions of the data used in the report and merges the dataframes on their shared key. It then proceeds to create views and plots of the data required to answer the questions proposed in each chapter.
+To run this project from a fresh clone, this repository requires the following Python libraries: Pandas, Numpy, and Matplotlib. It also requires the file `story_modules.py` to be in the same folder as the main notebooks. From `COMP_2040_Coursework/Assignments/`, restart the kernel and run the following files in order: `assignment1_levy_sebastian/planetary_systems_revised.ipynb`, `assignment3_levy_sebastian/02-clean.ipynb`, and `assignment3_levy_sebastian/03-story.ipynb`.
+All dataset files are saved into `COMP_2040_Coursework/Data`, the original raw files are suffixed by `_raw` while the cleaned version is suffixed by `_clean`. Below are detailed steps on running each core notebook.
+
+The first step is to open the file `planetary_systems_revised.ipynb`. This file loads the dataset that is stored in an open repository on github and saves a copy of the raw data. After running this file, the data will be cleaned and prepared then saved in the Data folder for merging in the final notebook.
+Next, you would need to open the file `02-clean.ipynb`. This notebook loads the latest version of the HWC from the internet. It saves a copy of the raw data and proceeds to clean the data for merging. It then saves this cleaned dataset in the Data folder.
+The final step is to open and run the file `03-story.ipynb`. This file loads both of the clean versions of the datasets used in the report and merges the dataframes on their shared key. It then proceeds to create views and plots of the data required to answer the questions proposed in each chapter.
 
 ### Functions:
