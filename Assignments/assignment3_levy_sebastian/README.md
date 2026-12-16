@@ -17,3 +17,11 @@ The data selected to supplement the initial dataset is the Habitable Worlds Cata
 
 PSCompPars Dataset: https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=PSCompPars
 HWC Dataset: PHL @ UPR Arecibo (2026, December 08). The Habitable Worlds Catalog (HWC). http://phl.upr.edu/hwc
+
+### Instructions:
+
+To run this project, you first need to open the file `planetary_systems_revised.ipynb`. This file loads the dataset that is stored in an open repository on github and saves a copy of the raw data. After running this file, the data will be cleaned and prepared then saved in the Data folder for merging in the final notebook.
+Next, you would need too open the file `02-clean.ipynb`. This notebook loads the most recent version of the HWC from the internet. It saves a copy of the raw data and proceeds to clean the data for merging. It then saves this cleaned dataset in the Data folder.
+The final step is to open and run the file `03-story.ipynb`. This file loads both of the clean versions of the data used in the report and merges the dataframes on their shared key. It then proceeds to create views and plots of the data required to answer the questions proposed in each chapter.
+
+### Functions:
