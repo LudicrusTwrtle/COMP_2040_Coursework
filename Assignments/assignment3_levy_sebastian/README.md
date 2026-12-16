@@ -5,9 +5,12 @@
 The universe is vast and expansive. In our search for extraterrestrial life, we can only explore small sections at a time given the resources each institution has access to. In hopes to better prioritize the limited resources available, this project asks the question "What characteristics of planetary systems and their host stars are associated with exoplanets that may be capable of supporting life?" in order to narrow down the candidates for deeper investigation.
 
 ### Chapter Breakdown:
-1. Planetary Systems Analysis: How does the distribution of Earth Similarity Index scores vary among exoplanets belonging to planetary systems of different sizes? 
-2. Planetary Environments: How do orbital distance and host-star characteristics relate to the equilibrium temperatures and habitable-zone classifications of exoplanets? to be adjusted???
-3. Host Stars: How does host-star mass vary between planetary systems containing exoplanets with different levels of Earth similarity and habitability classifications?
+1. Planetary Systems and Earth Similarity Index:
+  - How does the distribution of Earth Similarity Index scores vary among exoplanets belonging to planetary systems of different sizes? 
+2. Host Stars, Orbits, and Habitable Zones:
+  - How are an exoplanet's orbital characteristics and host star properties related to its equilibrium temperature and habitable-zone classifications?
+3. Exploring Potentially Habitable Planets:
+  - How do the distributions of planetary mass and radius compare between exoplanets in the PHL's conservative and optimistic potentially habitable categories?
 
 ### Sources:
 
