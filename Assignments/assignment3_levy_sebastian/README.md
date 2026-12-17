@@ -36,3 +36,7 @@ For the HWC Dataset, since it is pulled directly from the https web address, it 
 The Planetary System Composite Parameters dataset is downloaded directly from NASA Exoplanet Archive, and to download fresh data, open the database online and select the all the columns listed in the data dictionary in the file `COMP_2040_Coursework/Assignments/assignment1_levy_sebastian/planetary_systems_first_look.ipynb`. These columns are required for the new dataset to properly clean the PSCompPars file. You then need to change the path assigned to the variable `RAW_FILE` in `COMP_2040_Coursework/Assignments/assignment1_levy_sebastian/planetary_systems_revised.ipynb`. After which you can proceed to follow the steps outlined in **Instructions**.
 
 ### Functions:
+
+| Function | Why it Exists |
+|---|---|
+| create_boxplot() | Creates two-tone boxplot visualizations used in Chapter 1. Standardizes visualization for repeated use. |
