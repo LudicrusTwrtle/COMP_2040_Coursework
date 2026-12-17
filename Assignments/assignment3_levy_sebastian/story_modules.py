@@ -22,15 +22,32 @@ def create_boxplot(ax, data, cat, xaxis=None, yaxis=None, title=None):
                whiskerprops={"color": "#37474F", "linewidth": 1.25},
                capprops={"color": "#37474F", "linewidth": 1.25},
                medianprops={"color": "#263238", "linewidth": 1.75})
-    for grp_val, x_pos in zip(data,range(len(cat))):
-        q1, median, q3 = np.percentile(grp_val, [25, 50, 75])
+    for x_pos in range(len(cat)):
+        stats,keys = boxplot_stats(data,cat)
         grp_pos = [x_pos + 0.8, x_pos + 1.2]
-        ax.fill_between(grp_pos, q1, median,color="#7189A5")
-        ax.fill_between(grp_pos, median, q3, color="#A8DADC")
+        ax.fill_between(grp_pos, stats[keys[x_pos]]["q1"], stats[keys[x_pos]]["median"],color="#7189A5")
+        ax.fill_between(grp_pos, stats[keys[x_pos]]["median"], stats[keys[x_pos]]["q3"], color="#A8DADC")
     ax.set_title(title)
     ax.set_xticklabels(cat)
     ax.set_xticks(range(1,len(cat)+1))
     ax.set_xlabel(xaxis)
     ax.set_ylabel(yaxis)
     ax.grid(axis="y",alpha=0.6)
-    return ax
+    return ax, stats
+
+def boxplot_stats(data,categories):
+    data_stats = dict()
+    keys = [grp.split("\n")[0] for grp in categories]
+    for key, grp_val in zip(keys,data):
+            q1, median, q3 = np.percentile(grp_val, [25, 50, 75])
+            data_stats[key] = {"n_samples": len(grp_val),
+                                          "mean": np.mean(grp_val),
+                                          "std": np.std(grp_val),
+                                          "min": min(grp_val),
+                                          "q1": q1,
+                                          "median": median,
+                                          "q3": q3,
+                                          "max": max(grp_val),
+                                          "IQR": q3-q1,
+                                          }
+    return data_stats,keys

@@ -40,3 +40,4 @@ The Planetary System Composite Parameters dataset is downloaded directly from NA
 | Function | Why it Exists |
 |---|---|
 | create_boxplot() | Creates two-tone boxplot visualizations used in Chapter 1. Standardizes visualization for repeated use. |
+| boxplot_stats() | Calculates statistics for boxplot visuals. |
