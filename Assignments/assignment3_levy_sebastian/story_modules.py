@@ -15,7 +15,8 @@ def create_boxplot(ax, data, cat, xaxis=None, yaxis=None, title=None):
     yaxis: optional string for labeling y-axis
     title: optional string for labeling title
 
-    Returns the axes containing box plot
+    Returns
+    axes containing box plot and data statistics.
     """
     ax.boxplot(data,widths=0.4,
                boxprops={"color": "#37474F", "linewidth": 1.1},
@@ -51,3 +52,34 @@ def boxplot_stats(data,categories):
                                           "IQR": q3-q1,
                                           }
     return data_stats,keys
+
+def create_scatterplot(ax, data, legend=None, xaxis=None, yaxis=None, title=None):
+    """
+    Creates a scatter plot from paired numerical data, optionally grouped by category.
+
+    Parameters
+    ax: matplotlib axes on which to draw scatter plot.
+    data: list containing x values, y values, and optional category values.
+    legend: optional dictionary containing category labels and corresponding colours.
+    xaxis: optional string for labeling x-axis.
+    yaxis: optional string for labeling y-axis.
+    title: optional string for labeling title.
+
+    Returns
+    axes containing scatter plot.
+    """
+    if legend==None:
+        ax.scatter(data[0],data[1],alpha=0.6)
+    else:
+        for key in legend:
+            x_val =  data[0][data[2] == key]
+            y_val =  data[1][data[2] == key]
+            plot_df = pd.DataFrame({"x":x_val,"y":y_val})
+            plot_df.dropna(inplace=True)
+            ax.scatter(plot_df["x"],plot_df["y"], alpha=0.6, color=legend[key], label=f"{key} (n={plot_df.shape[0]})")
+    ax.set_title(title)
+    ax.set_xlabel(xaxis)
+    ax.set_ylabel(yaxis)
+    ax.grid(alpha=0.4)
+    ax.legend(title="Habitable Zone")
+    return ax
