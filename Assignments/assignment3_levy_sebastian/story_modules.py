@@ -42,8 +42,8 @@ def boxplot_stats(data,categories):
     for key, grp_val in zip(keys,data):
             q1, median, q3 = np.percentile(grp_val, [25, 50, 75])
             data_stats[key] = {"n_samples": len(grp_val),
-                                          "mean": np.mean(grp_val),
-                                          "std": np.std(grp_val),
+                                          "mean": np.round(np.mean(grp_val),4),
+                                          "std": np.round(np.std(grp_val),4),
                                           "min": min(grp_val),
                                           "q1": q1,
                                           "median": median,
@@ -68,6 +68,7 @@ def create_scatterplot(ax, data, legend=None, xaxis=None, yaxis=None, title=None
     Returns
     axes containing scatter plot.
     """
+    data_stats = dict()
     if legend==None:
         ax.scatter(data[0],data[1],alpha=0.6)
     else:
@@ -76,10 +77,39 @@ def create_scatterplot(ax, data, legend=None, xaxis=None, yaxis=None, title=None
             y_val =  data[1][data[2] == key]
             plot_df = pd.DataFrame({"x":x_val,"y":y_val})
             plot_df.dropna(inplace=True)
-            ax.scatter(plot_df["x"],plot_df["y"], alpha=0.6, color=legend[key], label=f"{key} (n={plot_df.shape[0]})")
+            data_stats[key] = scatter_stats(plot_df["x"].values,plot_df["y"].values)
+            ax.scatter(plot_df["x"],plot_df["y"], alpha=0.6, color=legend[key], label=f"{key} (n={data_stats[key]["x"]["n_samples"]})")
     ax.set_title(title)
     ax.set_xlabel(xaxis)
     ax.set_ylabel(yaxis)
     ax.grid(alpha=0.4)
     ax.legend(title="Habitable Zone")
-    return ax
+    return ax, data_stats
+
+def scatter_stats(xdata,ydata):
+     data_stats = dict()
+     x_q1,x_median,x_q3 = np.percentile(xdata,[25,50,75])
+     x_stats = {"n_samples": len(xdata),
+                "mean": np.round(np.mean(xdata),4),
+                "std": np.round(np.std(xdata),4),
+                "min": min(xdata),
+                "q1": x_q1,
+                "median": x_median,
+                "q3": x_q3,
+                "max": max(xdata),
+                "IQR": x_q3-x_q1,
+     }
+     y_q1,y_median,y_q3 = np.percentile(ydata,[25,50,75])
+     y_stats = {"n_samples": len(ydata),
+                "mean": np.round(np.mean(ydata),4),
+                "std": np.round(np.std(ydata),4),
+                "min": min(ydata),
+                "q1": y_q1,
+                "median": y_median,
+                "q3": y_q3,
+                "max": max(ydata),
+                "IQR": y_q3-y_q1,
+     }
+     data_stats["x"] = x_stats
+     data_stats["y"] = y_stats
+     return data_stats
