@@ -77,6 +77,8 @@ def create_scatterplot(ax, data, legend=None, xaxis=None, yaxis=None, title=None
             y_val =  data[1][data[2] == key]
             plot_df = pd.DataFrame({"x":x_val,"y":y_val})
             plot_df.dropna(inplace=True)
+            if plot_df.empty:
+                 continue
             data_stats[key] = scatter_stats(plot_df["x"].values,plot_df["y"].values)
             ax.scatter(plot_df["x"],plot_df["y"], alpha=0.6, color=legend[key], label=f"{key} (n={data_stats[key]["x"]["n_samples"]})")
     ax.set_title(title)
